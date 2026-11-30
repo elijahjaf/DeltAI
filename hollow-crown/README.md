@@ -14,7 +14,7 @@ A real-time, top-down dungeon raid that runs in the browser. You fight through f
 | Mouse | Aim, whenever you move it or click; otherwise you aim the way you move |
 | 1–4 / mouse wheel | Swap weapon |
 | E | Use a console, lever or grounding rod |
-| Q | Spirit Draught (heals 50% HP over 3 seconds, 2 per phase) |
+| Q | Spirit Draught (heals 50% HP over 3 seconds, 4 per phase). Your HP also regenerates 2% per second |
 | F | Wish (full heal and 2 seconds of invulnerability, once per phase) |
 | P / Esc | Pause |
 | M | Sound on or off |
@@ -39,18 +39,18 @@ Your character is at **Delver Mastery 50** (the maximum), with the Spellblade cl
 - **Tri-Seraph Longbow** (bow, max tier) fires three arrows per shot, five shots a second. *Seraph Beam* is a piercing ray that deals 900,000 to everything in its line.
 - **Gale Scepter** (staff) fires orbs that bounce off walls and jump between enemies. *Mending Gale* heals 30% of your HP and clears nearby enemy projectiles.
 - **Breaker's Pick** (pickaxe, 20 charges) is the only tool that can break Heart-Locks. Its hits crack enemy armor, so they take 30% more damage. *Seismic Slam* hits everything in a ring and stuns minions.
-- **Emberwing** (pet) revives you at full HP once per raid.
+- **Emberwing** (pet) revives you at full HP once per phase.
 
 ## The raid
 
-1. **Vessk, the Chain Warden.** A ward makes him immune. Hit the four rune pillars until they go out, and the ward shatters. He is then stunned and exposed for about 11 seconds. Pillars relight if you're too slow. He attacks with chain lashes, charges, chain rings and Bound Thralls.
-2. **Ysolde, the Storm Choir.** She resists 80% of your damage until you ground her. Lure her inside a grounding rod's circle, then hit the rod or press E next to it. Watch for triple lightning strikes, spiral orbs and gusts. The *Storm Choir* hits the whole arena: stand in a SAFE circle to avoid it.
-3. **The Lockworks.** Grav, the Iron Steward, can't be harmed. He chases you, throws gears and sweeps lasers across the room, and he speeds up after 2 minutes. To shut him down, break 8 seals:
+1. **Vessk, the Chain Warden.** A ward makes him immune. Hit the four rune pillars until they go out, and the ward shatters. He is then stunned and exposed for about 16 seconds. Pillars relight if you're too slow. He attacks with chain lashes, charges, chain rings and Bound Thralls.
+2. **Ysolde, the Storm Choir.** She resists 60% of your damage until you ground her. Lure her inside a grounding rod's circle, then hit the rod or press E next to it. Watch for triple lightning strikes, spiral orbs and gusts. The *Storm Choir* hits the whole arena: stand in a SAFE circle to avoid it.
+3. **The Lockworks.** Grav, the Iron Steward, can't be harmed. He chases you, throws gears and sweeps lasers across the room, and he speeds up after 5 minutes. To shut him down, break 8 seals:
    - five consoles, each a different puzzle: click runes in order, select tiles of one color, lights-out, repeat a memory pattern, turn dials upright
    - two levers
-   - a target array, where you shoot the lit target six times
+   - a target array, where you shoot the lit target four times
 
-   Once all 8 are broken, crack his Heart-Lock with the Breaker's Pick.
+   Once all 8 are broken, crack his Heart-Lock with the Breaker's Pick (5 hits).
 4. **Orrin, the Hollow Flame.** A fast fighter who uses flame cones, leaps that slam down with a ring of fire, fireball volleys and magma pools. When you bring him to zero, he comes back once with less HP. After that he is faster and the arena edges burn.
 5. **The Hollow King.** He sits on his throne, immune, and rains crown shards on the arena. Meanwhile he raises three Echoes of earlier bosses, one at a time. Once all three are defeated he comes down to fight you. His attacks are void spirals, rotating cross-beams, a grasp that pulls you toward him, and thralls. Below 30% HP he enrages.
 
