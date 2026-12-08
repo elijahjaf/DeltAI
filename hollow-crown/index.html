@@ -591,11 +591,11 @@ function updPlayer(dt){
   for(let i=0;i<4;i++)if(pressed[String(i+1)])P.weapon=i;
   if(P.console){P.vx=P.vy=0;if(pressed.escape||pressed.e||pressed.x){P.console=null;return;}
     {const z0=P.console.pz,n=z0.cols*z0.rows;if(z0.cur==null)z0.cur=0;const c0=z0.cur%z0.cols,r0=Math.floor(z0.cur/z0.cols);
-      if(pressed.arrowleft)z0.cur=r0*z0.cols+(c0+z0.cols-1)%z0.cols;if(pressed.arrowright)z0.cur=r0*z0.cols+(c0+1)%z0.cols;
-      if(pressed.arrowup)z0.cur=((r0+z0.rows-1)%z0.rows)*z0.cols+c0;if(pressed.arrowdown)z0.cur=((r0+1)%z0.rows)*z0.cols+c0;
+      if(pressed.arrowleft||pressed.a)z0.cur=r0*z0.cols+(c0+z0.cols-1)%z0.cols;if(pressed.arrowright||pressed.d)z0.cur=r0*z0.cols+(c0+1)%z0.cols;
+      if(pressed.arrowup||pressed.w)z0.cur=((r0+z0.rows-1)%z0.rows)*z0.cols+c0;if(pressed.arrowdown||pressed.s)z0.cur=((r0+1)%z0.rows)*z0.cols+c0;
       if(pressed.z){const q=pzCells(z0)[z0.cur%n];clicks.push({x:q.x+q.w/2,y:q.y+q.h/2});}}
     const z=P.console.pz;pzUpdate(z,dt);for(const c of clicks)if(pzClick(z,c.x,c.y)){P.console.done=true;const k=P.console.kind;P.console=null;sealDone('Console ('+k+')');break;}return;}
-  let mx=0,my=0;if(keys.arrowup)my--;if(keys.arrowdown)my++;if(keys.arrowleft)mx--;if(keys.arrowright)mx++;
+  let mx=0,my=0;if(keys.arrowup||keys.w)my--;if(keys.arrowdown||keys.s)my++;if(keys.arrowleft||keys.a)mx--;if(keys.arrowright||keys.d)mx++;
   const l=Math.hypot(mx,my)||1;P.vx=mx/l*BASE.speed;P.vy=my/l*BASE.speed;
   let nx=P.x+(P.vx+P.kb.x)*dt,ny=P.y+(P.vy+P.kb.y)*dt;const dec=Math.pow(0.004,dt);P.kb.x*=dec;P.kb.y*=dec;
   if(P.pullT>0&&P.pullSrc){P.pullT-=dt;const a=angTo(P.x,P.y,P.pullSrc.x,P.pullSrc.y);nx+=Math.cos(a)*170*dt;ny+=Math.sin(a)*170*dt;if(Math.random()<0.4)parts.push({x:P.x,y:P.y,vx:Math.cos(a)*120,vy:Math.sin(a)*120,t:0.3,T:0.3,color:'#b07dff',size:3});}
@@ -778,7 +778,7 @@ function drawPuzzle(){const z=P.console.pz;rect(0,0,W,H,'rgba(0,0,0,.35)');frame
     if((z.cur??0)===i){X.strokeStyle='#e0b84a';X.lineWidth=3;X.strokeRect(c.x-1,c.y-1,c.w+2,c.h+2);}
     if(mouse.x>c.x&&mouse.x<c.x+c.w&&mouse.y>c.y&&mouse.y<c.y+c.h){X.strokeStyle='#fff';X.lineWidth=2;X.strokeRect(c.x+1,c.y+1,c.w-2,c.h-2);}}
   if(z.kind==='memory')txt(z.mode==='show'?'Watch...':'Your turn  '+z.inp+'/'+z.seq.length,PZ.x+PZ.w/2,PZ.y+PZ.h-28,20,'#9fe8ff','center');
-  else txt('Arrows + Z or click to solve  ·  X / E to step away',PZ.x+PZ.w/2,PZ.y+PZ.h-28,18,'#9a8f78','center');
+  else txt('Arrows/WASD + Z or click to solve  ·  X / E to step away',PZ.x+PZ.w/2,PZ.y+PZ.h-28,18,'#9a8f78','center');
   if(z.err>0){X.strokeStyle='#e0453a';X.lineWidth=4;X.strokeRect(PZ.x+2,PZ.y+2,PZ.w-4,PZ.h-4);}}
 
 function drawWorld(){
@@ -851,7 +851,7 @@ function drawTitle(){const t=performance.now()/1000;rect(0,0,W,H,'#07060b');
   drawCrown(W/2,150+Math.sin(t*1.5)*4,9);
   txt('HOLLOW CROWN',W/2,220,96,'#e8c14a','center');txt('A five-phase dungeon raid',W/2,272,30,'#c9b8ff','center');
   if(Math.floor(t*2)%2)txt('Press Z or click to begin',W/2,340,30,'#fff','center');
-  const L=['Arrow keys  move          Z / left click  attack          X / right click  ability','Aim: the way you move, or the mouse when you use it          1-4 / wheel  swap weapon',
+  const L=['Arrows / WASD  move        Z / left click  attack          X / right click  ability','Aim: the way you move, or the mouse when you use it          1-4 / wheel  swap weapon',
     'E  interact     Q  Spirit Draught     F  Wish     P  pause     M  sound'];
   L.forEach((s,i)=>txt(s,W/2,420+i*26,20,'#8a80a0','center'));
   txt('Original game: all characters, art and music made in code.',W/2,H-24,18,'#4b3f60','center');}
