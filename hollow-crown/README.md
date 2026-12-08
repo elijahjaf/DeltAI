@@ -41,6 +41,29 @@ Your character is at **Delver Mastery 50** (the maximum), with the Spellblade cl
 - **Breaker's Pick** (pickaxe, 20 charges) is the only tool that can break Heart-Locks. Its hits crack enemy armor, so they take 30% more damage. *Seismic Slam* hits everything in a ring and stuns minions.
 - **Emberwing** (pet) revives you at full HP once per phase.
 
+## Difficulty
+
+Pick a difficulty on the loadout screen: click it, or use the left/right arrow keys (or A/D). The game remembers your last choice.
+
+| | Easy | Medium | Hard |
+| --- | --- | --- | --- |
+| Damage you take | 40% | 70% | 100% |
+| Boss HP | 50% | 75% | 100% |
+| HP regeneration | 2% per second | 1% per second | none |
+| Spirit Draughts per phase | 4 | 3 | 2 |
+| Emberwing revive | every phase | once per raid | once per raid |
+| Boss attacks | slowest, longest warnings | in between | full speed |
+| Mechanics | most forgiving | in between | strictest: pillars relight in 16s, 8 Heart-Lock hits |
+| Loot per chest | shard + 2 items | shard + 3 items | shard + 4 items |
+
+Each difficulty has its own guaranteed shard: Hollow (rare) on Easy, Gilded (epic) on Medium, Radiant (legendary) on Hard. Harder runs also roll more epic, legendary and mythic items. Easy rarely drops legendaries and Hard never drops commons. Echo Prism and Seraph Pinion only drop on Medium or Hard, and the Crown of the Hollow King only drops on Hard. An S or S+ grade raises legendary and mythic odds further.
+
+## Loot Vault
+
+Press **L** on the title, loadout or victory screen, or click **Loot Vault**, to see every reward you've collected. That includes how many of each item you have, the hardest difficulty it has dropped on, your clears and best grade on each difficulty, and your most recent clears. Items you haven't found yet show as ??? along with where they drop.
+
+The vault is saved in your browser, so it's still there after you close the game. In the published artifact, it's also saved to your own private Claude account storage when available. That copy follows you to other devices, and nobody else can see it.
+
 ## The raid
 
 1. **Vessk, the Chain Warden.** A ward makes him immune. Hit the four rune pillars until they go out, and the ward shatters. He is then stunned and exposed for about 16 seconds. Pillars relight if you're too slow. He attacks with chain lashes, charges, chain rings and Bound Thralls.
