@@ -16,7 +16,7 @@ A real-time, top-down dungeon raid that runs in the browser. You fight through f
 | E | Use a console, lever or grounding rod |
 | Q | Spirit Draught (heals 50% HP over 3 seconds, 4 per phase). Your HP also regenerates 2% per second |
 | F | Wish (full heal and 2 seconds of invulnerability, once per phase) |
-| P / Esc | Pause |
+| P / Esc | Pause (click RESUME, or press P, Esc or Z, to continue) |
 | M | Sound on or off |
 
 Z also confirms on the title, loadout and dialogue screens. In console puzzles, the arrow keys or WASD move a gold cursor, Z presses the highlighted tile, and X or E steps away. Clicking still works too.

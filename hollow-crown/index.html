@@ -678,7 +678,7 @@ function update(dt){stateT+=dt;
   case'vault':updFx(dt);if(stateT>0.15&&(pressed.x||pressed.escape||pressed.l||pressed.enter||pressed.z||clicks.length)){sfx.ui();state=vaultBack;stateT=0;}break;
   case'intro':updFx(dt);intro.t+=dt;if(pressed[' ']||pressed.enter||pressed.z||clicks.length||intro.t>3.4){intro.i++;intro.t=0;if(intro.i>=PHASES[phaseIdx].lines.length){state='play';stateT=0;banner(PHASES[phaseIdx].title,'#fff');}}break;
   case'play':if(pressed.p||(pressed.escape&&!P.console)){state='paused';break;}updWorld(dt);updFx(dt);break;
-  case'paused':if(pressed.p||pressed.escape||pressed.enter){state='play';}break;
+  case'paused':{const b=resumeBtn();if(pressed.p||pressed.escape||pressed.enter||pressed.z||clicks.some(c=>c.x>b.x&&c.x<b.x+b.w&&c.y>b.y&&c.y<b.y+b.h)){state='play';mouse.l=false;P.atkCd=Math.max(P.atkCd,0.15);sfx.ui();}}break;
   case'clear':updFx(dt);clearT-=dt;for(const o of objs)if(o.update&&o.type!=='target')o.update(dt);if(clearT<=0){if(phaseIdx<PHASES.length-1)startPhase(phaseIdx+1);else{state='victory';stateT=0;chest={open:false,items:rollLoot()};recordRun(chest.items);setMusic('win');}}break;
   case'dead':updFx(dt);if(stateT>0.8&&(pressed.r||pressed.enter)){startPhase(phaseIdx);}if(pressed.t){state='title';stateT=0;}break;
   case'victory':updFx(dt);if(!chest.open&&(clicks.length||pressed[' ']||pressed.z)&&stateT>1){chest.open=true;sfx.shatter();burst(W/2+250,380,'#e8c14a',60,260);}
@@ -924,6 +924,7 @@ function drawTitle(){const t=performance.now()/1000;rect(0,0,W,H,'#07060b');
     'E  interact     Q  Spirit Draught     F  Wish     P  pause     M  sound     L  loot vault'];
   L.forEach((s,i)=>txt(s,W/2,420+i*26,20,'#8a80a0','center'));
   txt('Original game: all characters, art and music made in code.',W/2,H-24,18,'#4b3f60','center');}
+function resumeBtn(){return{x:W/2-130,y:H/2-6,w:260,h:52};}
 function enterBtn(){return{x:W/2-150,y:H-62,w:300,h:44};}
 function diffBtns(){return DIFFS.map((d,i)=>({x:16+i*102,y:H-62,w:96,h:44}));}
 function vaultBtn(){return{x:W-316,y:H-62,w:300,h:44};}
@@ -1000,7 +1001,9 @@ function draw(){X.imageSmoothingEnabled=false;
   if(state==='victory'){drawVictory();return;}
   drawWorld();drawHUD();
   if(state==='intro')drawIntro();
-  if(state==='paused'){rect(0,0,W,H,'rgba(0,0,0,.6)');txt('PAUSED',W/2,H/2-20,64,'#fff','center');txt('P / Esc to resume  ·  M toggles sound',W/2,H/2+30,22,'#9f96b8','center');}
+  if(state==='paused'){rect(0,0,W,H,'rgba(0,0,0,.6)');txt('PAUSED',W/2,H/2-50,64,'#fff','center');
+    const b=resumeBtn(),hv=hov(b);rect(b.x,b.y,b.w,b.h,hv?'#e8c14a':'#b8892e');rect(b.x+3,b.y+3,b.w-6,b.h-6,hv?'#3a2a10':'#1c140a');txt('RESUME',W/2,b.y+b.h/2,30,'#ffe9a0','center');
+    txt('or press P / Esc / Z   ·   M toggles sound',W/2,b.y+b.h+30,20,'#9f96b8','center');}
   if(state==='clear'){rect(0,H/2-60,W,120,'rgba(0,0,0,.6)');txt(phaseIdx===4?'THE HOLLOW KING FALLS':'PHASE CLEARED',W/2,H/2-14,56,'#e8c14a','center');txt(PHASES[phaseIdx].title+'   '+tfmt(run.splits[phaseIdx]||0),W/2,H/2+30,24,'#c9b8ff','center');}
   if(state==='dead'){rect(0,0,W,H,'rgba(40,0,0,.7)');txt('YOU DIED',W/2,H/2-40,80,'#ff4a4a','center');txt('Slain by '+deathBy,W/2,H/2+14,26,'#f0c0c0','center');
     if(stateT>0.8)txt('R  retry this phase      T  title screen',W/2,H/2+60,24,'#fff','center');}}
